@@ -111,6 +111,33 @@ in sessions where the plugin is installed. That file holds contributor
 instructions; it is harmless but irrelevant to end users. The `dist/` export
 excludes it, so `.zip` installs are unaffected.
 
+## Antigravity
+
+Google Antigravity reads `.antigravity-plugin/plugin.json`, which takes
+precedence over the root `plugin.json` that Codex uses. Skills are discovered
+from `skills/`. The Rootly server comes from `mcp_config.json` (Streamable HTTP
+via `serverUrl`) and appears namespaced as `rootly_rootly`.
+
+```sh
+agy plugin validate /absolute/path/to/agent-skills
+agy plugin install https://github.com/rootlyhq/agent-skills
+agy plugin list
+```
+
+Pass the path before any flag; agy 1.0.1 treats a leading flag as the path.
+`validate` should report seven skills and one MCP server processed; a skipped
+`mcpServers` line means `mcp_config.json` is missing. It checks discovery, not
+the manifest schema or sign-in (verified with agy 1.0.1 on 2026-11-30).
+
+Installing does not authorize the connection. The first Rootly tool call
+starts the client's MCP OAuth sign-in; never paste a token into chat. There is
+no generated client-side read-tool allowlist for Antigravity, so read-only
+rests on `readonly=true` in the server URL and the account's Rootly
+permissions; see [safety](safety.md).
+
+Like Devin, a repository install includes contributor files such as
+`AGENTS.md`. They are harmless but irrelevant to end users.
+
 ## Read-only restrictions
 
 The bundled connection requests

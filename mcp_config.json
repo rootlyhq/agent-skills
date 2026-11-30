@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "rootly": {
+      "serverUrl": "https://mcp.rootly.com/mcp?toolsets=all&readonly=true"
+    }
+  }
+}

@@ -55,6 +55,7 @@ def compose(tag, archive, previous, paths, root=ROOT, *, microsoft_archive=None)
         "```", "",
         f"Codex: `codex plugin marketplace add {REPO}`, then `codex plugin add rootly@rootly-agent-skills`.",
         f"Devin: `devin plugins install {REPO}`. Cursor: install **Rootly** from the marketplace.",
+        f"Antigravity: `agy plugin install https://github.com/{REPO}`.",
         "", "## Package", "",
         f"`{archive.name}` · SHA-256 `{digest}`", "",
     ]

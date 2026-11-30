@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Claude/Codex packaging from the canonical skills and VERSION."""
+"""Generate per-client plugin packaging from the canonical skills and VERSION."""
 
 import argparse
 import json
@@ -14,6 +14,11 @@ from package_config import MCP_URL
 ROOT = Path(__file__).resolve().parents[2]
 DESCRIPTION = "Read-only incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives."
 MARKETPLACE = "rootly-agent-skills"
+# Antigravity Marketplace recommends 120-160 characters.
+ANTIGRAVITY_DESCRIPTION = (
+    "Let Antigravity agents investigate Rootly incidents, triage alerts, check deploy risk, "
+    "service health and on-call, and draft retrospectives. Read-only."
+)
 ALIASES = {
     "respond": "incident-response", "incident": "incident-response",
     "alert": "alert-triage", "status": "service-health", "lookup": "service-health",
@@ -46,6 +51,11 @@ def generated_files():
         "license": "Apache-2.0",
         "keywords": ["rootly", "incident-response", "on-call", "read-only"],
     }
+    prompts = [
+        "Investigate this incident with Rootly context and recommend mitigation.",
+        "Assess the risk of deploying this change using Rootly incident history.",
+        "Who is on call for this service right now, and when is the next handoff?",
+    ]
     # Codex/ChatGPT listing metadata. The public directory caps displayName and
     # shortDescription at 30 characters and requires logo and composerIcon.
     codex_interface = {
@@ -71,11 +81,7 @@ def generated_files():
         "supportURL": "https://docs.rootly.com/contacting-support",
         "privacyPolicyURL": "https://rootly.com/legal/privacy",
         "termsOfServiceURL": "https://rootly.com/legal/terms",
-        "defaultPrompt": [
-            "Investigate this incident with Rootly context and recommend mitigation.",
-            "Assess the risk of deploying this change using Rootly incident history.",
-            "Who is on call for this service right now, and when is the next handoff?",
-        ],
+        "defaultPrompt": prompts,
         "brandColor": "#8D6FDE",
         "composerIcon": "./assets/logo.svg",
         "logo": "./assets/logo.svg",
@@ -96,12 +102,23 @@ def generated_files():
     yield ROOT / ".devin-plugin/plugin.json", encoded({
         **name_only, "skills": "./skills/", "mcpServers": "./.mcp.json",
     })
+    # Antigravity's schema is closed (no $schema or extensions), and this manifest
+    # takes precedence over the Agent Plugins root plugin.json that Codex reads.
+    yield ROOT / ".antigravity-plugin/plugin.json", encoded({
+        **identity, "displayName": "Rootly", "description": ANTIGRAVITY_DESCRIPTION,
+        "logo": "assets/logo.svg", "suggestedPrompts": prompts,
+    })
     yield ROOT / "mcp.json", encoded({
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"rootly": {"type": "streamable-http", "url": MCP_URL}},
     })
     yield ROOT / ".mcp.json", encoded({
         "mcpServers": {"rootly": {"type": "http", "url": MCP_URL}},
+    })
+    # Antigravity reads mcp_config.json and takes Streamable HTTP via serverUrl;
+    # OAuth is discovered from the server, so no credentials live here.
+    yield ROOT / "mcp_config.json", encoded({
+        "mcpServers": {"rootly": {"serverUrl": MCP_URL}},
     })
     yield ROOT / ".claude-plugin/marketplace.json", encoded({
         "name": MARKETPLACE, "owner": {"name": "Rootly"},

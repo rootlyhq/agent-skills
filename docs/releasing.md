@@ -201,7 +201,8 @@ and the archive checksum.
 
 The GitHub repository must be public first; every listing below points at it
 or at the exported ZIP. Claude, Cursor, OpenAI and skills.sh guidance rechecked
-on 2026-11-11; Devin notes last checked on 2026-10-16.
+on 2026-11-11; Devin notes last checked on 2026-10-16; Antigravity checked on
+2026-11-30.
 
 | Target | Submission | Notes |
 |---|---|---|
@@ -210,4 +211,5 @@ on 2026-11-11; Devin notes last checked on 2026-10-16.
 | Cursor | https://cursor.com/marketplace/publish | Manual review; public repo and README required. |
 | Microsoft 365 Copilot Cowork | https://partner.microsoft.com/dashboard/v2/marketplace-offers/overview | Separate Microsoft 365 app package and Rootly for Copilot offer; see the [Microsoft publishing procedure](microsoft-copilot.md). Release automation prepares the ZIP; provider submission is manual. |
 | Devin | No self-serve form | The public marketplace is curated by Cognition; ask via https://app.devin.ai/settings/support or support@cognition.ai. Users can install from the repo directly with `devin plugins install rootlyhq/agent-skills`. |
+| Antigravity | Partner interest form linked from https://antigravity.google/docs/marketplace/ | The partner catalog is curated by Google; no review criteria or timeline are published. Run `agy plugin validate <export>` first and expect seven skills and one MCP server. Users can install from the repo with `agy plugin install https://github.com/rootlyhq/agent-skills`; a listing is not implied. |
 | skills.sh | Install-based discovery | The [FAQ](https://www.skills.sh/docs/faq) describes discovery through CLI installation reports. A genuine `npx skills add rootlyhq/agent-skills` install can drive indexing; verify the canonical pages and `https://skills.sh/b/rootlyhq/agent-skills` badge before adding it. Immediate indexing and migration of old namespace entries/counts are not established. Do not generate install counts through CI. |
