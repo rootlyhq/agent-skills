@@ -13,7 +13,7 @@
     "rootly",
     "incident-response",
     "on-call",
-    "read-only"
+    "sre"
   ],
   "displayName": "Rootly",
   "logo": "assets/antigravity/logo.svg",

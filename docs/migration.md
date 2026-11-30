@@ -11,7 +11,7 @@ after upgrading and check any standalone Rootly connection that may take
 precedence; it needs the same URL parameters and client restrictions. See
 `docs/install.md` and `docs/safety.md` for the documented server guard and its scope.
 
-This release is read-only; it does not restore full write parity with earlier Rootly plugins.
+This release does not restore full write parity with earlier Rootly plugins.
 Keep your existing installation available until your workflows have been tested.
 Do not enable both versions in one session: duplicate names or connections can
 make it unclear which version handled a request.

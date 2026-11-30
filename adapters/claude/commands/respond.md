@@ -1,5 +1,5 @@
 ---
-description: Rootly respond; read-only alias for incident-response
+description: Rootly respond; alias for incident-response
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/incident-response/SKILL.md` and follow that workflow.
