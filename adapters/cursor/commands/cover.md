@@ -1,6 +1,6 @@
 ---
 name: cover
-description: Rootly cover; alias for on-call
+description: Rootly cover; read-only alias for on-call
 ---
 
 Read `skills/on-call/SKILL.md` inside this plugin and follow that workflow.

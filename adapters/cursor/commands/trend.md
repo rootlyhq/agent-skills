@@ -1,6 +1,6 @@
 ---
 name: trend
-description: Rootly trend; alias for service-health
+description: Rootly trend; read-only alias for service-health
 ---
 
 Read `skills/service-health/SKILL.md` inside this plugin and follow that workflow.

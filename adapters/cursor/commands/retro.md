@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Rootly retro; alias for retrospective
+description: Rootly retro; read-only alias for retrospective
 ---
 
 Read `skills/retrospective/SKILL.md` inside this plugin and follow that workflow.

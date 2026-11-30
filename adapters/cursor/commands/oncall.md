@@ -1,6 +1,6 @@
 ---
 name: oncall
-description: Rootly oncall; alias for on-call
+description: Rootly oncall; read-only alias for on-call
 ---
 
 Read `skills/on-call/SKILL.md` inside this plugin and follow that workflow.

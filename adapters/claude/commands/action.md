@@ -1,5 +1,5 @@
 ---
-description: Rootly action; alias for retrospective
+description: Rootly action; read-only alias for retrospective
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/retrospective/SKILL.md` and follow that workflow.

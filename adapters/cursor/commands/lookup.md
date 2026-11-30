@@ -1,6 +1,6 @@
 ---
 name: lookup
-description: Rootly lookup; alias for service-health
+description: Rootly lookup; read-only alias for service-health
 ---
 
 Read `skills/service-health/SKILL.md` inside this plugin and follow that workflow.

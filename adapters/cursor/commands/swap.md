@@ -1,6 +1,6 @@
 ---
 name: swap
-description: Rootly swap; alias for on-call
+description: Rootly swap; read-only alias for on-call
 ---
 
 Read `skills/on-call/SKILL.md` inside this plugin and follow that workflow.

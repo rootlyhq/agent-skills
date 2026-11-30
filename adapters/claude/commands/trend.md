@@ -1,5 +1,5 @@
 ---
-description: Rootly trend; alias for service-health
+description: Rootly trend; read-only alias for service-health
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/service-health/SKILL.md` and follow that workflow.

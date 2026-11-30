@@ -12,7 +12,7 @@ from microsoft_manifest import manifest as microsoft_manifest
 from package_config import MCP_URL
 
 ROOT = Path(__file__).resolve().parents[2]
-DESCRIPTION = "Incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives."
+DESCRIPTION = "Read-only incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives."
 MARKETPLACE = "rootly-agent-skills"
 # Antigravity Marketplace recommends 120-160 characters.
 ANTIGRAVITY_DESCRIPTION = (
@@ -59,7 +59,7 @@ def generated_files():
         "homepage": "https://github.com/rootlyhq/agent-skills",
         "repository": "https://github.com/rootlyhq/agent-skills",
         "license": "Apache-2.0",
-        "keywords": ["rootly", "incident-response", "on-call", "sre"],
+        "keywords": ["rootly", "incident-response", "on-call", "read-only"],
     }
     prompts = [
         "Investigate this incident with Rootly context and recommend mitigation.",
@@ -70,9 +70,9 @@ def generated_files():
     # shortDescription at 30 characters and requires logo and composerIcon.
     codex_interface = {
         "displayName": "Rootly",
-        "shortDescription": "Incident response workflows",
+        "shortDescription": "Read-only incident workflows",
         "longDescription": (
-            "Seven workflows for incident work: investigate incidents, triage "
+            "Seven read-only workflows for incident work: investigate incidents, triage "
             "alerts, assess deploy risk, check service health, look up on-call coverage, "
             "draft stakeholder updates, and prepare retrospectives. Each skill combines "
             "Rootly records with authorized telemetry and repository context, separates "
@@ -170,7 +170,7 @@ def generated_files():
     })
     for alias, skill in ALIASES.items():
         yield ROOT / f"adapters/claude/commands/{alias}.md", (
-            f"---\ndescription: Rootly {alias}; alias for {skill}\n---\n\n"
+            f"---\ndescription: Rootly {alias}; read-only alias for {skill}\n---\n\n"
             f"Read `${{CLAUDE_PLUGIN_ROOT}}/skills/{skill}/SKILL.md` and follow that workflow.\n"
             "This release recommends or drafts only; it does not execute writes.\n\nRequest: $ARGUMENTS\n"
         )
@@ -189,7 +189,7 @@ def generated_files():
     )
     for alias, skill in ALIASES.items():
         yield ROOT / f"adapters/cursor/commands/{alias}.md", (
-            f"---\nname: {alias}\ndescription: Rootly {alias}; alias for {skill}\n---\n\n"
+            f"---\nname: {alias}\ndescription: Rootly {alias}; read-only alias for {skill}\n---\n\n"
             f"Read `skills/{skill}/SKILL.md` inside this plugin and follow that workflow.\n"
             "This release recommends or drafts only; it does not execute writes.\n\nRequest: $ARGUMENTS\n"
         )

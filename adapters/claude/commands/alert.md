@@ -1,5 +1,5 @@
 ---
-description: Rootly alert; alias for alert-triage
+description: Rootly alert; read-only alias for alert-triage
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/alert-triage/SKILL.md` and follow that workflow.
