@@ -40,6 +40,16 @@ def read_tools():
     return result
 
 
+def padded_logo():
+    """Antigravity asks for ~10% transparent padding; the shared logo is full-bleed."""
+    source = (ROOT / "assets/logo.svg").read_text()
+    match = re.fullmatch(r'\s*(<svg width="320" height="320" viewBox="0 0 320 320"[^>]*>)(.*)</svg>\s*',
+                         source, re.S)
+    if not match:
+        raise ValueError("assets/logo.svg must be a 320x320 SVG to derive the padded logo")
+    return f'{match[1]}\n<g transform="translate(32 32) scale(0.8)">{match[2]}</g>\n</svg>\n'
+
+
 def generated_files():
     yield from skill_files()
     version = (ROOT / "VERSION").read_text().strip()
@@ -106,8 +116,9 @@ def generated_files():
     # takes precedence over the Agent Plugins root plugin.json that Codex reads.
     yield ROOT / ".antigravity-plugin/plugin.json", encoded({
         **identity, "displayName": "Rootly", "description": ANTIGRAVITY_DESCRIPTION,
-        "logo": "assets/logo.svg", "suggestedPrompts": prompts,
+        "logo": "assets/antigravity/logo.svg", "suggestedPrompts": prompts,
     })
+    yield ROOT / "assets/antigravity/logo.svg", padded_logo()
     yield ROOT / "mcp.json", encoded({
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"rootly": {"type": "streamable-http", "url": MCP_URL}},

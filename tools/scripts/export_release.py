@@ -19,7 +19,7 @@ TOP_FILES = (
     ".cursor-plugin/plugin.json",
     ".devin-plugin/plugin.json", ".agents/plugins/marketplace.json",
     ".antigravity-plugin/plugin.json", "mcp_config.json",
-    "assets/logo.svg", "assets/microsoft/color.png", "assets/microsoft/outline.png",
+    "assets/logo.svg", "assets/antigravity/logo.svg", "assets/microsoft/color.png", "assets/microsoft/outline.png",
     "docs/microsoft-copilot.md",
     "docs/install.md", "docs/safety.md", "docs/migration.md", "docs/architecture.md",
 )

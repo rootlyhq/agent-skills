@@ -16,7 +16,7 @@
     "read-only"
   ],
   "displayName": "Rootly",
-  "logo": "assets/logo.svg",
+  "logo": "assets/antigravity/logo.svg",
   "suggestedPrompts": [
     "Investigate this incident with Rootly context and recommend mitigation.",
     "Assess the risk of deploying this change using Rootly incident history.",
