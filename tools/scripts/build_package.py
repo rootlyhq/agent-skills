@@ -119,6 +119,14 @@ def generated_files():
         "logo": "assets/antigravity/logo.svg", "suggestedPrompts": prompts,
     })
     yield ROOT / "assets/antigravity/logo.svg", padded_logo()
+    # Antigravity shows this README on the plugin's Marketplace page instead of
+    # the repository README, which is written for GitHub visitors.
+    yield ROOT / ".antigravity-plugin/README.md", (
+        "# Rootly\n\n"
+        "Bring Rootly into Antigravity. Your agents can investigate incidents, triage "
+        "alerts, check deploy risk, service health and on-call, and draft updates and "
+        "retrospectives, grounded in your real Rootly data.\n"
+    )
     yield ROOT / "mcp.json", encoded({
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"rootly": {"type": "streamable-http", "url": MCP_URL}},
