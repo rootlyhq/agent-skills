@@ -1,13 +1,20 @@
-# Rootly agent skills
+# Rootly plugin for AI agents
 
-Rootly's plugin for AI agents: Claude Code, Codex, Cursor, Devin, Google
-Antigravity, and Microsoft 365 Copilot Cowork.
-This repository is the canonical source for the skills and generated platform
-adapters. Marketplace listings are separate distribution channels.
-It connects your agent to your Rootly account and teaches it how to work an
-incident, so you can ask "what is going on with checkout right now?", "is it
-safe to deploy this?", or "who is on call for payments?" and get answers
-grounded in your real incidents, alerts, services, and schedules.
+Bring Rootly into Claude Code, Codex, Cursor, Devin, Google Antigravity, and
+Microsoft 365 Copilot Cowork. Connect your Rootly account to investigate
+incidents, assess deployment risk, and check on-call coverage without leaving
+your agent.
+
+Ask “What’s happening with checkout?”, “What should I check before deploying?”,
+or “Who’s on call for payments?” Your agent answers using your Rootly incidents,
+alerts, services, and schedules.
+
+## How we built it
+
+We drew on lessons from **350,000+ incidents across a subset of the 650+
+companies using Rootly**, alongside the expertise of **Ben McBratney, Rootly’s
+Head of Incident Strategy**, who previously managed incidents at Braintree,
+PayPal, and Chime.
 
 Connection and server capabilities are documented in the
 [Rootly MCP server repository](https://github.com/rootlyhq/rootly-mcp-server).
