@@ -1,6 +1,6 @@
 ---
 name: brief
-description: Rootly brief; read-only alias for incident-communications
+description: Rootly brief; alias for incident-communications
 ---
 
 Read `skills/incident-communications/SKILL.md` inside this plugin and follow that workflow.

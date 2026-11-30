@@ -1,7 +1,7 @@
 {
   "name": "rootly",
   "version": "3.0.0",
-  "description": "Let Antigravity agents investigate Rootly incidents, triage alerts, check deploy risk, service health and on-call, and draft retrospectives. Read-only.",
+  "description": "Investigate Rootly incidents, triage alerts, check deploy risk, service health and on-call, and draft retrospectives. Bundles the official Rootly MCP server.",
   "author": {
     "name": "Rootly",
     "url": "https://rootly.com"
@@ -13,7 +13,7 @@
     "rootly",
     "incident-response",
     "on-call",
-    "read-only"
+    "sre"
   ],
   "displayName": "Rootly",
   "logo": "assets/antigravity/logo.svg",

@@ -52,11 +52,21 @@ class PackageTests(unittest.TestCase):
         files = dict(build_package.generated_files())
         manifest = json.loads(files[self.root / ".antigravity-plugin/plugin.json"])
         allowed = {
-            "name", "displayName", "description", "version", "logo", "author",
+            "$schema", "name", "displayName", "description", "version", "logo", "author",
             "suggestedPrompts", "homepage", "license", "keywords", "repository",
             "skills", "disabled", "extensions",
         }
         self.assertLessEqual(set(manifest), allowed)
+        for key in ("name", "displayName", "description", "version", "logo",
+                    "homepage", "license", "repository"):
+            self.assertIsInstance(manifest[key], str, key)
+        self.assertIsInstance(manifest["author"], dict)
+        self.assertIsInstance(manifest["author"]["name"], str)
+        for key in ("suggestedPrompts", "keywords"):
+            self.assertIsInstance(manifest[key], list, key)
+            self.assertTrue(all(isinstance(item, str) for item in manifest[key]), key)
+        if "disabled" in manifest:
+            self.assertIsInstance(manifest["disabled"], bool)
         self.assertEqual(manifest["name"], "rootly")
         self.assertEqual(manifest["version"], (self.root / "VERSION").read_text().strip())
         self.assertFalse(manifest["displayName"].lower().startswith(

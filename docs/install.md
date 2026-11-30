@@ -1,6 +1,6 @@
 # Install and test
 
-This release contains seven read-only skills. It does not restore the older plugins'
+This release contains seven skills. It does not restore the older plugins'
 write actions. Use a separate test session rather than replacing an existing
 production installation until you have checked the migration notes.
 

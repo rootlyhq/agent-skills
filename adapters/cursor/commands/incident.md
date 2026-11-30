@@ -1,6 +1,6 @@
 ---
 name: incident
-description: Rootly incident; read-only alias for incident-response
+description: Rootly incident; alias for incident-response
 ---
 
 Read `skills/incident-response/SKILL.md` inside this plugin and follow that workflow.
