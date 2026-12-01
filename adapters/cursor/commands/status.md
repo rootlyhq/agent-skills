@@ -1,6 +1,6 @@
 ---
 name: status
-description: Rootly status; read-only alias for service-health
+description: Rootly status; alias for service-health
 ---
 
 Read `skills/service-health/SKILL.md` inside this plugin and follow that workflow.

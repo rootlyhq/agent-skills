@@ -1,5 +1,5 @@
 ---
-description: Rootly lookup; read-only alias for service-health
+description: Rootly lookup; alias for service-health
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/service-health/SKILL.md` and follow that workflow.

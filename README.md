@@ -25,8 +25,8 @@ Connection and server capabilities are documented in the
 - **Slash commands.** Short aliases such as `/rootly:respond`,
   `/rootly:oncall`, and `/rootly:retro` route to the right skill in Claude Code
   and Cursor.
-- **Read-only guardrails.** The default bundled connection requests server read-only
-  mode, with additional read-tool allowlists for Claude Code and Codex. The
+- **Guardrails.** The default bundled connection limits the server to read
+  tools, with additional read-tool allowlists for Claude Code and Codex. The
   Microsoft package uses a separate connection; its permission setup is described
   in the [Microsoft guide](docs/microsoft-copilot.md#authentication-and-permissions).
   See [safety](docs/safety.md) for the boundaries and verification steps.
@@ -120,10 +120,10 @@ server or aliases; connect Rootly MCP through your client yourself.
 Then invoke a skill, for example `/rootly:incident-response` in Claude Code
 and Devin or `$rootly:incident-response` in Codex. The first call prompts for
 Rootly sign-in through the client's MCP flow; never paste a token into chat.
-Local checkouts, read-only restrictions, and per-client quirks are in
+Local checkouts, tool restrictions, and per-client quirks are in
 [installation](docs/install.md).
 
-## Read-only by design
+## What the skills will and won't do
 
 The skills recommend and draft only — they never page responders, modify
 incidents, change schedules, publish messages, or act on production. Prompt
@@ -138,8 +138,8 @@ handles personal data when you use its services.
 
 `3.0.0` — current source version. See [GitHub Releases](https://github.com/rootlyhq/agent-skills/releases)
 for published versions. Marketplace updates are pending.
-Read-only by design: the earlier plugins' write actions are not
-included; see [migration](docs/migration.md).
+The earlier plugins' write actions are not included; see
+[migration](docs/migration.md).
 
 ## License
 
