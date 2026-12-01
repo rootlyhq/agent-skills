@@ -124,6 +124,7 @@ instructions are not access controls: apply the client restrictions in
 
 Rootly's [Privacy Policy](https://rootly.com/legal/privacy) describes how Rootly
 handles personal data when you use its services.
+For help with the plugin or your Rootly connection, [contact Rootly support](https://docs.rootly.com/contacting-support).
 
 ## Status
 
