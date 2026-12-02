@@ -101,12 +101,11 @@ Antigravity Marketplace listing is pending.
 
 The Microsoft app is **Rootly for Copilot**, separate from the Rootly Teams app.
 Public marketplace availability is pending. Approved releases provide
-`rootly-microsoft-v<VERSION>.zip`; validation runs provide a
-`microsoft-package-preview` artifact for testing, not publication.
+`rootly-microsoft-v<VERSION>.zip`.
 
 The Microsoft ZIP reuses the canonical skills and version. It uses OAuth Dynamic
 Client Registration in Cowork; Copilot Chat is not supported by this authentication
-configuration. See [Microsoft setup and publishing](docs/microsoft-copilot.md).
+configuration. See [Microsoft setup](docs/microsoft-copilot.md).
 
 ### Skills only, any agent
 
@@ -140,6 +139,15 @@ handles personal data when you use its services.
 for published versions. Marketplace updates are pending.
 The earlier plugins' write actions are not included; see
 [migration](docs/migration.md).
+
+## Contributing
+
+The manifests, adapters, generated skill references and release metadata in
+this repository are produced by Rootly maintainers' build tooling, which also
+runs the full checks before a release. Issues and pull requests are welcome,
+including edits to skills and docs. Maintainers regenerate the derived files
+and run those checks before merging, so a pull request does not need to update
+generated files.
 
 ## License
 

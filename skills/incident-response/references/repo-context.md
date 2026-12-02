@@ -1,7 +1,7 @@
 # Repository context
 
-Generated from `tools/templates/repo-context.md`. Read only when repository context is
-relevant and available for the requested workflow.
+Generated file — maintained by Rootly; do not edit by hand.
+Read only when repository context is relevant and available for the requested workflow.
 
 Read the existing `.rootly/config.json` service mapping. Prefer explicit service
 IDs and path mapping; the legacy `.claude/rootly-config.json` is a fallback.
