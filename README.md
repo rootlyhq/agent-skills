@@ -99,6 +99,17 @@ The Microsoft ZIP reuses the canonical skills and version. It uses OAuth Dynamic
 Client Registration in Cowork; Copilot Chat is not supported by this authentication
 configuration. See [Microsoft setup and publishing](docs/microsoft-copilot.md).
 
+### Databricks
+
+Install the [Rootly MCP Server from Databricks Marketplace](https://marketplace.cloud.databricks.com/details/d36a76f8-d365-4537-8432-88463ac76ac5/Rootly_Rootly-MCP-Server),
+then follow the [Databricks guides](docs/databricks/README.md) to connect agents.
+The listing is free to install and requires a Rootly account with the relevant
+product access; Rootly subscription and Databricks usage charges may apply.
+Canonical skills are installed separately;
+the MCP listing does not install this plugin ZIP.
+Databricks also supports [governed skill publication](docs/databricks/skills.md)
+to Unity Catalog using the same canonical folders.
+
 ### Skills only, any agent
 
 ```sh
