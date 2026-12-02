@@ -25,7 +25,26 @@ classic endpoint is the starting point for this guide; changing surfaces require
 an explicit tool-governance and compatibility review. See the
 [Rootly server documentation](https://github.com/rootlyhq/rootly-mcp-server#toolsets).
 
-## Register and test
+## Install from Marketplace
+
+The public [Rootly MCP Server listing](https://marketplace.cloud.databricks.com/details/d36a76f8-d365-4537-8432-88463ac76ac5/Rootly_Rootly-MCP-Server)
+provides instant access and is free to install. Rootly product access and
+Databricks usage charges may apply. In an authorized Unity Catalog-enabled
+workspace:
+
+1. Open the listing and select **Get access** or **Install**, as offered by the host.
+2. Choose the destination catalog, schema and MCP service name.
+3. Use Dynamic Client Registration; do not enter a client ID or client secret.
+4. After installation, authorize Rootly access from the MCP service page and
+   confirm the intended Rootly organization.
+5. Select reviewed read tools, grant the appropriate service access and verify a
+   bounded read in AI Playground before broader use.
+
+Installation creates an MCP service and its underlying HTTP connection. It does
+not install this repository's skills. See [Databricks' consumer guide](https://docs.databricks.com/aws/en/marketplace/get-started-consumer#get-access-to-external-mcp-servers)
+for the current installation fields and privileges.
+
+## Register a custom connection and test
 
 Use a Unity Catalog-enabled workspace in a supported region. The registering
 identity needs parent catalog/schema access, permission to create a service,
@@ -39,8 +58,6 @@ and permission to create or use its connection.
 
 The current [Databricks registration guide](https://docs.databricks.com/aws/en/ai-gateway/register-mcp-service)
 documents the exact privileges and UI. Interface names can vary by workspace.
-An installable Marketplace listing is an alternative distribution route, described
-in [Databricks' consumer guide](https://docs.databricks.com/aws/en/marketplace/get-started-consumer#get-access-to-external-mcp-servers).
 
 For DCR, allow automatic discovery and client registration. Do not substitute a
 placeholder client ID, copy another customer's OAuth application, or assume a

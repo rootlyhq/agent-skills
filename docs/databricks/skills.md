@@ -1,16 +1,19 @@
 # Publish canonical skills to Unity Catalog
 
-Databricks documents two distribution destinations:
+Databricks documents these distribution routes:
 
 | Destination | Publishes | Access model |
 |---|---|---|
-| Public Databricks Marketplace | Hosted MCP connection | Provider listing and consumer installation |
-| Unity Gateway Skills | `SKILL.md` folders in Unity Catalog | Explicit grants in the destination metastore |
+| Marketplace MCP listing | Hosted MCP connection | Provider listing and consumer installation |
+| Unity Gateway Skills | Canonical `SKILL.md` bundles in Unity Catalog | Grants within the destination metastore |
+| OpenSharing and Marketplace agent skills | Finalized Unity Catalog skills | Read-only access for Databricks recipients across metastores/accounts |
 
 The official [skills overview](https://docs.databricks.com/aws/en/agents/uc-skills)
-describes organizational discovery and sharing, currently in Beta. This is not
-evidence of a public Marketplace listing for standalone skills. Confirm any
-cross-customer distribution offer with Databricks before promising one.
+describes organizational discovery and sharing, currently in Beta. Databricks
+also documents [Marketplace agent skills](https://docs.databricks.com/aws/en/marketplace/create-listing#step-2-data-assets)
+and [sharing skills across accounts](https://docs.databricks.com/aws/en/opensharing/create-share#add-agent-skills-to-a-share).
+The existing Rootly Marketplace listing distributes the MCP connection only;
+this guide does not establish a published Rootly skills listing.
 
 ## Prepare a destination
 
@@ -20,7 +23,8 @@ access and permission to create skills; updates require read/write access to
 existing skill bundles. Consumers need parent access and `READ VOLUME`.
 Ownership or `MANAGE` controls sharing. Skills are reachable from workspaces
 assigned to their metastore; a Rootly-owned schema does not automatically make
-them available to every Databricks customer.
+them available to every Databricks customer. Cross-metastore distribution requires
+OpenSharing or a Marketplace listing, as described below.
 
 Use [Govern skills](https://docs.databricks.com/aws/en/ai-gateway/govern-skills)
 for exact grants and feature restrictions. Publishing a skill does not grant
@@ -90,6 +94,39 @@ schema connection uses a command of this form:
 ```sh
 ug skills add --location demo.rootly_skills --via mcp
 ```
+
+## Distribute skills across accounts or on Marketplace
+
+After publishing the reviewed canonical folders to Unity Catalog, use the
+[OpenSharing guide](https://docs.databricks.com/aws/en/opensharing/create-share#add-agent-skills-to-a-share)
+to distribute finalized skills. Skill sharing is generally available, while
+Unity Gateway Skills and required gateway previews have their own availability
+requirements. Confirm those account settings and current restrictions first.
+
+1. Select only finalized skills in a managed catalog. Skills in nested schemas
+   cannot be added to a share.
+2. Have an authorized share owner create or select an OpenSharing share. Creating
+   a share requires `CREATE SHARE`; adding skills requires parent catalog/schema
+   access and `READ VOLUME` on each skill.
+3. In Catalog Explorer, open **OpenSharing → Shared by me**, select the share and
+   use **Manage assets → Edit assets** to add the reviewed skills. The Databricks
+   CLI also supports adding `SKILL` objects; SQL skill sharing is not supported.
+4. Grant access to the intended Databricks recipients, or create a separate
+   Marketplace listing that references the share and selects **Agent skills**
+   under **Data assets**. Follow the [listing procedure](publishing.md#marketplace-skills-listing).
+5. Verify the recipient's installation and skill contents against the reviewed
+   source revision before documenting that distribution as available.
+
+Recipients get read-only skill access; they cannot edit, upload to or delete the
+provider's shared skills. Open recipients outside Databricks cannot consume
+shared skills. Review changes to published contents because they reach consumers;
+remove a skill from its shares before deleting it. Prefer selecting individual
+skills: sharing an entire schema also includes assets added to that schema later.
+
+Skill distribution does not grant Rootly OAuth access. Retain publication
+approval and receipt handling separately from the repository's release process.
+
+## Verify both connections
 
 The Databricks Skills MCP connection provides instructions. The Rootly MCP
 connection provides operational tools. Configure and validate both, including
