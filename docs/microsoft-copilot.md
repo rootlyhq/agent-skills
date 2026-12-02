@@ -1,8 +1,14 @@
 # Microsoft 365 Copilot Cowork
 
-Rootly for Copilot packages the canonical skills for Microsoft Copilot Cowork.
-It is a separate app from Rootly's existing Microsoft Teams app. Keep their app
-identities and Partner Center offers separate when updating either product.
+This repository owns the canonical skills and a thin Microsoft adapter.
+The production Microsoft 365 package is maintained in
+[rootlyhq/rootly-teams](https://github.com/rootlyhq/rootly-teams), where the
+Cowork skills and MCP connector extend the existing Rootly AI Teams app.
+Preserve that app's published identity and use its update flow.
+
+The standalone adapter and ZIP described below are packaging references and
+private test inputs. They do not replace the unified production package or
+establish support in every Microsoft host.
 
 ## Package format
 
@@ -29,7 +35,41 @@ The packaging script takes its inputs from the verified generic export and
 compares them against the exact candidate commit. It performs no network calls.
 
 The manifest declares each skill folder in `agentSkills` and Rootly's remote MCP
-connection in `agentConnectors`. Use Rootly's real icons, developer identity,
+connection in `agentConnectors`. Microsoft loads 37 selected tool definitions from
+`adapters/microsoft/toolDescription.json` using
+[`mcpToolDescription.file`](https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers#define-tool-discovery),
+instead of loading the endpoint's full dynamic catalog. The endpoint stays on the
+existing server toolsets, so all selected calls work without a server change.
+AI Automation, AI Skills, observability and unrelated administration tools are
+absent from the packaged catalog.
+
+The snapshot preserves MCP input contracts and annotations. One redundant API
+path is omitted from the `get_user` argument help text so it does not resemble a
+local user-directory path to the public-tree scanner.
+`toolDescription.source.json` records the reviewed MCP repository,
+commit and catalog checksum. Packaging checks that checksum and the explicit
+selection in `tools/scripts/microsoft_tools.py`; a mismatch stops the build.
+To refresh, obtain a metadata-only `tools/list` result from the reviewed MCP
+commit, then run:
+
+```sh
+python3 tools/scripts/microsoft_tools.py --tools-list /path/to/tools-list.json --source-commit <40-character-reviewed-sha>
+```
+
+Review schema changes against that source, run static checks, and smoke-test the
+exact ZIP in Microsoft before distributing it. This file controls tool discovery;
+Rootly OAuth permissions continue to control access to data and operations.
+
+The packaged catalog advertises read-only incident, alert, on-call, catalog and
+AI SRE investigation operations. Incident creation/updates, action-item creation
+and investigation start/cancel are outside this adapter's scope. The seven skills
+remain recommendation and drafting workflows. Catalog refreshes fail if a
+selected upstream tool loses its read-only annotation.
+
+The adapter uses Cowork's automatic OAuth dynamic client registration. Copilot
+Chat additionally requires an explicit, registered authorization configuration;
+configure that in the unified production package and verify it in each host.
+Use Rootly's real icons, developer identity,
 privacy URL and terms URL; replace any generated placeholders. Preserve the
 existing Microsoft app ID for updates. Reviewed PNG icons live in
 `assets/microsoft/`; their exact bytes are pinned for publication scanning.
@@ -77,7 +117,7 @@ validation pass does not imply marketplace certification or publication.
 The Microsoft package uses this connection:
 
 ```text
-https://mcp.rootly.com/mcp?toolsets=all
+https://mcp.rootly.com/mcp?toolsets=core,incidents,alerts,oncall,workflows,workflow_tasks,catalog,status_pages,config,users,investigations,audit
 ```
 
 It intentionally omits the connector's `authorization` object to use automatic
