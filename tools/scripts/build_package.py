@@ -102,6 +102,7 @@ def generated_files():
     })
     yield ROOT / ".claude-plugin/plugin.json", encoded({
         **identity, "skills": "./skills/", "commands": "./adapters/claude/commands/",
+        "privacyPolicyUrl": "https://rootly.com/legal/privacy",
     })
     # Cursor and Devin document author as {name, email}; drop url for strict validators.
     name_only = {**identity, "author": {"name": identity["author"]["name"]}}

@@ -121,11 +121,8 @@ to Unity Catalog using the same canonical folders.
 
 ### Skills only, any agent
 
-```sh
-npx skills add rootlyhq/agent-skills
-```
-
-This installs the skills as plain `SKILL.md` files without the bundled MCP
+Install `rootlyhq/agent-skills` with the skills CLI, following its own
+[install instructions](https://www.skills.sh/docs/cli). This installs the skills as plain `SKILL.md` files without the bundled MCP
 server or aliases; connect Rootly MCP through your client yourself.
 
 Then invoke a skill, for example `/rootly:incident-response` in Claude Code
