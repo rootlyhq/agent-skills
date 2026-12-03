@@ -23,7 +23,7 @@ class BumpVersionTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix="rootly-bump-version-")
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        for folder in ("skills", "tools/templates", "tools/tests/behavior"):
+        for folder in ("skills", "assets", "tools/templates", "tools/tests/behavior"):
             shutil.copytree(ROOT / folder, self.root / folder)
         write_tree(self.root)
         for skill in (self.root / "skills").glob("*/SKILL.md"):

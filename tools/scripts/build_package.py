@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Claude/Codex packaging from the canonical skills and VERSION."""
+"""Generate per-client plugin packaging from the canonical skills and VERSION."""
 
 import argparse
 import json
@@ -12,8 +12,13 @@ from microsoft_manifest import manifest as microsoft_manifest
 from package_config import MCP_URL
 
 ROOT = Path(__file__).resolve().parents[2]
-DESCRIPTION = "Read-only incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives."
+DESCRIPTION = "Incident response, alert triage, deploy checks, service health, on-call, communications, and retrospectives."
 MARKETPLACE = "rootly-agent-skills"
+# Antigravity Marketplace recommends 120-160 characters.
+ANTIGRAVITY_DESCRIPTION = (
+    "Investigate Rootly incidents, triage alerts, check deploy risk, service health and "
+    "on-call, and draft retrospectives. Bundles the official Rootly MCP server."
+)
 ALIASES = {
     "respond": "incident-response", "incident": "incident-response",
     "alert": "alert-triage", "status": "service-health", "lookup": "service-health",
@@ -35,6 +40,16 @@ def read_tools():
     return result
 
 
+def padded_logo():
+    """Antigravity asks for ~10% transparent padding; the shared logo is full-bleed."""
+    source = (ROOT / "assets/logo.svg").read_text()
+    match = re.fullmatch(r'\s*(<svg width="320" height="320" viewBox="0 0 320 320"[^>]*>)(.*)</svg>\s*',
+                         source, re.S)
+    if not match:
+        raise ValueError("assets/logo.svg must be a 320x320 SVG to derive the padded logo")
+    return f'{match[1]}\n<g transform="translate(32 32) scale(0.8)">{match[2]}</g>\n</svg>\n'
+
+
 def generated_files():
     yield from skill_files()
     version = (ROOT / "VERSION").read_text().strip()
@@ -44,15 +59,20 @@ def generated_files():
         "homepage": "https://github.com/rootlyhq/agent-skills",
         "repository": "https://github.com/rootlyhq/agent-skills",
         "license": "Apache-2.0",
-        "keywords": ["rootly", "incident-response", "on-call", "read-only"],
+        "keywords": ["rootly", "incident-response", "on-call", "sre"],
     }
+    prompts = [
+        "Investigate this incident with Rootly context and recommend mitigation.",
+        "Assess the risk of deploying this change using Rootly incident history.",
+        "Who is on call for this service right now, and when is the next handoff?",
+    ]
     # Codex/ChatGPT listing metadata. The public directory caps displayName and
     # shortDescription at 30 characters and requires logo and composerIcon.
     codex_interface = {
         "displayName": "Rootly",
-        "shortDescription": "Read-only incident workflows",
+        "shortDescription": "Incident response workflows",
         "longDescription": (
-            "Seven read-only workflows for incident work: investigate incidents, triage "
+            "Seven workflows for incident work: investigate incidents, triage "
             "alerts, assess deploy risk, check service health, look up on-call coverage, "
             "draft stakeholder updates, and prepare retrospectives. Each skill combines "
             "Rootly records with authorized telemetry and repository context, separates "
@@ -71,11 +91,7 @@ def generated_files():
         "supportURL": "https://docs.rootly.com/contacting-support",
         "privacyPolicyURL": "https://rootly.com/legal/privacy",
         "termsOfServiceURL": "https://rootly.com/legal/terms",
-        "defaultPrompt": [
-            "Investigate this incident with Rootly context and recommend mitigation.",
-            "Assess the risk of deploying this change using Rootly incident history.",
-            "Who is on call for this service right now, and when is the next handoff?",
-        ],
+        "defaultPrompt": prompts,
         "brandColor": "#8D6FDE",
         "composerIcon": "./assets/logo.svg",
         "logo": "./assets/logo.svg",
@@ -97,12 +113,24 @@ def generated_files():
     yield ROOT / ".devin-plugin/plugin.json", encoded({
         **name_only, "skills": "./skills/", "mcpServers": "./.mcp.json",
     })
+    # Antigravity's schema is closed; this manifest takes precedence over the
+    # Agent Plugins root plugin.json that Codex reads.
+    yield ROOT / ".antigravity-plugin/plugin.json", encoded({
+        **identity, "displayName": "Rootly", "description": ANTIGRAVITY_DESCRIPTION,
+        "logo": "assets/antigravity/logo.svg", "suggestedPrompts": prompts,
+    })
+    yield ROOT / "assets/antigravity/logo.svg", padded_logo()
     yield ROOT / "mcp.json", encoded({
         "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
         "mcpServers": {"rootly": {"type": "streamable-http", "url": MCP_URL}},
     })
     yield ROOT / ".mcp.json", encoded({
         "mcpServers": {"rootly": {"type": "http", "url": MCP_URL}},
+    })
+    # Antigravity reads mcp_config.json and takes Streamable HTTP via serverUrl;
+    # OAuth is discovered from the server, so no credentials live here.
+    yield ROOT / "mcp_config.json", encoded({
+        "mcpServers": {"rootly": {"serverUrl": MCP_URL}},
     })
     yield ROOT / ".claude-plugin/marketplace.json", encoded({
         "name": MARKETPLACE, "owner": {"name": "Rootly"},
@@ -143,7 +171,7 @@ def generated_files():
     })
     for alias, skill in ALIASES.items():
         yield ROOT / f"adapters/claude/commands/{alias}.md", (
-            f"---\ndescription: Rootly {alias}; read-only alias for {skill}\n---\n\n"
+            f"---\ndescription: Rootly {alias}; alias for {skill}\n---\n\n"
             f"Read `${{CLAUDE_PLUGIN_ROOT}}/skills/{skill}/SKILL.md` and follow that workflow.\n"
             "This release recommends or drafts only; it does not execute writes.\n\nRequest: $ARGUMENTS\n"
         )
@@ -162,7 +190,7 @@ def generated_files():
     )
     for alias, skill in ALIASES.items():
         yield ROOT / f"adapters/cursor/commands/{alias}.md", (
-            f"---\nname: {alias}\ndescription: Rootly {alias}; read-only alias for {skill}\n---\n\n"
+            f"---\nname: {alias}\ndescription: Rootly {alias}; alias for {skill}\n---\n\n"
             f"Read `skills/{skill}/SKILL.md` inside this plugin and follow that workflow.\n"
             "This release recommends or drafts only; it does not execute writes.\n\nRequest: $ARGUMENTS\n"
         )

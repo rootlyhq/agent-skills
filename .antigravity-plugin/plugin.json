@@ -1,0 +1,25 @@
+{
+  "name": "rootly",
+  "version": "3.0.0",
+  "description": "Investigate Rootly incidents, triage alerts, check deploy risk, service health and on-call, and draft retrospectives. Bundles the official Rootly MCP server.",
+  "author": {
+    "name": "Rootly",
+    "url": "https://rootly.com"
+  },
+  "homepage": "https://github.com/rootlyhq/agent-skills",
+  "repository": "https://github.com/rootlyhq/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "rootly",
+    "incident-response",
+    "on-call",
+    "sre"
+  ],
+  "displayName": "Rootly",
+  "logo": "assets/antigravity/logo.svg",
+  "suggestedPrompts": [
+    "Investigate this incident with Rootly context and recommend mitigation.",
+    "Assess the risk of deploying this change using Rootly incident history.",
+    "Who is on call for this service right now, and when is the next handoff?"
+  ]
+}

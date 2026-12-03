@@ -47,6 +47,54 @@ class PackageTests(unittest.TestCase):
         self.assertNotIn('[plugins."rootly".mcp_servers.rootly]', toml)
         self.assertIn("[mcp_servers.rootly]", toml)
 
+    def test_antigravity_manifest_stays_within_published_schema(self):
+        """Antigravity's plugin.json schema is closed and has Marketplace rules."""
+        files = dict(build_package.generated_files())
+        manifest = json.loads(files[self.root / ".antigravity-plugin/plugin.json"])
+        allowed = {
+            "$schema", "name", "displayName", "description", "version", "logo", "author",
+            "suggestedPrompts", "homepage", "license", "keywords", "repository",
+            "skills", "disabled", "extensions",
+        }
+        self.assertLessEqual(set(manifest), allowed)
+        for key in ("name", "displayName", "description", "version", "logo",
+                    "homepage", "license", "repository"):
+            self.assertIsInstance(manifest[key], str, key)
+        self.assertIsInstance(manifest["author"], dict)
+        self.assertIsInstance(manifest["author"]["name"], str)
+        for key in ("suggestedPrompts", "keywords"):
+            self.assertIsInstance(manifest[key], list, key)
+            self.assertTrue(all(isinstance(item, str) for item in manifest[key]), key)
+        if "disabled" in manifest:
+            self.assertIsInstance(manifest["disabled"], bool)
+        self.assertEqual(manifest["name"], "rootly")
+        self.assertEqual(manifest["version"], (self.root / "VERSION").read_text().strip())
+        self.assertFalse(manifest["displayName"].lower().startswith(
+            ("antigravity", "gemini", "claude", "cursor")))
+        self.assertTrue(120 <= len(manifest["description"]) <= 160)
+        codex = json.loads(files[self.root / "plugin.json"])
+        self.assertEqual(manifest["suggestedPrompts"],
+                         codex["extensions"]["com.openai"]["interface"]["defaultPrompt"])
+        self.assertLessEqual(len(manifest["suggestedPrompts"]), 3)
+        for url in (manifest["author"]["url"], manifest["homepage"], manifest["repository"]):
+            self.assertTrue(url.startswith("https://"))
+        self.assertTrue((self.root / manifest["logo"]).is_file())
+
+    def test_antigravity_mcp_config_carries_no_credentials(self):
+        """Only a Streamable HTTP URL; sign-in happens through OAuth."""
+        files = dict(build_package.generated_files())
+        config = json.loads(files[self.root / "mcp_config.json"])
+        self.assertEqual(set(config), {"mcpServers"})
+        self.assertEqual(set(config["mcpServers"]), {"rootly"})
+        self.assertEqual(set(config["mcpServers"]["rootly"]), {"serverUrl"})
+
+    def test_codex_manifest_keeps_agent_plugins_schema(self):
+        """The Antigravity manifest must not displace the root Codex manifest."""
+        files = dict(build_package.generated_files())
+        codex = json.loads(files[self.root / "plugin.json"])
+        self.assertIn("$schema", codex)
+        self.assertIn("com.openai", codex["extensions"])
+
     def test_bundled_connections_request_server_readonly(self):
         """All client formats request read-only mode without narrowing skill coverage."""
         import tomllib
@@ -57,13 +105,14 @@ class PackageTests(unittest.TestCase):
             json.loads(files[self.root / name])["mcpServers"]["rootly"]["url"]
             for name in ("mcp.json", ".mcp.json")
         ]
+        urls.append(json.loads(files[self.root / "mcp_config.json"])["mcpServers"]["rootly"]["serverUrl"])
         profile = tomllib.loads(files[self.root / "adapters/codex/readonly.toml"])
         urls.append(profile["mcp_servers"]["rootly"]["url"])
         import yaml
         for path, content in files.items():
             if path.name == "openai.yaml":
                 urls.extend(tool["url"] for tool in yaml.safe_load(content)["dependencies"]["tools"])
-        self.assertEqual(len(urls), 3 + len(list((self.root / "skills").glob("*/SKILL.md"))))
+        self.assertEqual(len(urls), 4 + len(list((self.root / "skills").glob("*/SKILL.md"))))
         for url in urls:
             with self.subTest(url=url):
                 parsed = urlsplit(url)

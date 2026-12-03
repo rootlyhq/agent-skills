@@ -1,5 +1,5 @@
 ---
-description: Rootly announce; read-only alias for incident-communications
+description: Rootly announce; alias for incident-communications
 ---
 
 Read `${CLAUDE_PLUGIN_ROOT}/skills/incident-communications/SKILL.md` and follow that workflow.

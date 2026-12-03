@@ -201,7 +201,8 @@ and the archive checksum.
 
 The GitHub repository must be public first; every listing below points at it
 or at the exported ZIP. Claude, Cursor, OpenAI and skills.sh guidance rechecked
-on 2026-11-11; Devin notes last checked on 2026-10-16.
+on 2026-11-11; Devin notes last checked on 2026-10-16; Antigravity checked on
+2026-11-30.
 
 | Target | Submission | Notes |
 |---|---|---|
@@ -211,4 +212,5 @@ on 2026-11-11; Devin notes last checked on 2026-10-16.
 | Microsoft 365 Copilot Cowork | https://partner.microsoft.com/dashboard/v2/marketplace-offers/overview | Separate Microsoft 365 app package and Rootly for Copilot offer; see the [Microsoft publishing procedure](microsoft-copilot.md). Release automation prepares the ZIP; provider submission is manual. |
 | Databricks | Workspace Marketplace → Provider console | [Rootly MCP Server](https://marketplace.cloud.databricks.com/details/d36a76f8-d365-4537-8432-88463ac76ac5/Rootly_Rootly-MCP-Server) is publicly listed. Canonical skills can be published separately through Unity Catalog and OpenSharing/Marketplace. See [Databricks publishing](databricks/publishing.md); these routes do not consume the generic plugin ZIP. |
 | Devin | No self-serve form | The public marketplace is curated by Cognition; ask via https://app.devin.ai/settings/support or support@cognition.ai. Users can install from the repo directly with `devin plugins install rootlyhq/agent-skills`. |
+| Antigravity | Partner interest form linked from https://antigravity.google/docs/marketplace/ | The partner catalog is curated by Google, which hosts its own ZIP of each partner plugin; no review criteria or timeline are published. Send the README-free ZIP from the `antigravity-package-preview` artifact (`tools/scripts/build_antigravity_package.py`): the Antigravity app renders a root README on the plugin page. Unzip it and run `agy plugin validate <dir>` first; expect seven skills, one MCP server and no warnings. Users can install from the repo with `agy plugin install https://github.com/rootlyhq/agent-skills`; a listing is not implied. |
 | skills.sh | Install-based discovery | The [FAQ](https://www.skills.sh/docs/faq) describes discovery through CLI installation reports. A genuine install through the skills CLI can drive indexing; verify the canonical pages and `https://skills.sh/b/rootlyhq/agent-skills` badge before adding it. Immediate indexing and migration of old namespace entries/counts are not established. Do not generate install counts through CI. |
