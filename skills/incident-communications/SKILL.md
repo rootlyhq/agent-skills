@@ -1,6 +1,6 @@
 ---
 name: incident-communications
-description: Draft responder, executive, customer, or incident commander handoff updates from Rootly incident evidence. Use for stakeholder briefs and status-update drafts; distinguish confirmed impact from internal hypotheses and never publish messages.
+description: Draft responder, executive, customer, or incident commander handoff updates from Rootly incident evidence. Use for stakeholder messages and status-update drafts; distinguish confirmed impact from internal hypotheses and never publish messages. Use incident-response for an investigation brief that asks for next steps or recovery verification.
 license: Apache-2.0
 metadata:
   author: Rootly
@@ -20,7 +20,9 @@ Tailor detail to the audience while preserving uncertainty and useful next steps
 ## Use when / not when
 
 - Use for responder, executive, customer, or incident commander handoff drafts.
-- Use incident-response to investigate; on-call owns shift handoffs.
+- Use incident-response to investigate, including a commander brief that asks
+  for next investigation steps or whether recovery is verified; on-call owns
+  shift handoffs.
 - Do not interpret a draft request as permission to publish or send it.
 
 ## Inputs
@@ -34,12 +36,17 @@ is unclear, ask before preparing external wording. Use [tools](references/tools.
 1. First show a short reviewer fact list from audience-authorized evidence:
    impact, exact recorded action wording and phase, conditional recovery estimate,
    and approved next update, each with its source or explicit unknown. Then draft
-   from that list. Reuse the recorded action wording or an approved audience-safe
-   paraphrase; if neither is suitable, request wording instead of inventing it.
-   "Rollback validation is underway" stays that way: it establishes neither
+   from that list. Keep each action's recorded meaning and phase exactly; never
+   upgrade it. "Rollback validation is underway" establishes neither
    "we are rolling back" nor "a rollback has already been applied."
+   For customers, use an approved paraphrase when supplied; otherwise restate
+   the action in plain language (a plain verb for the phase, the affected
+   feature instead of internal component, team or system names) and pair the
+   recorded and plain wording in reviewer notes.
    Approval or a status of "investigating" is not evidence of execution. Keep
-   hypotheses internal; do not combine an observation with an inferred cause.
+   cause hypotheses internal; do not combine an observation with an inferred
+   cause. A cause recorded as unresolved is a material unknown, not a
+   hypothesis: say in the draft, customer drafts included, that it is not yet known.
 2. Responders need current state, checked/ruled-out hypotheses, metric values
    and trends, impact, and ordered next actions with owners or owner-needed.
    Commander handoff also needs current decisions, pending checks and command
@@ -50,9 +57,10 @@ is unclear, ask before preparing external wording. Use [tools](references/tools.
    them onto the bridge by default or send a message yourself.
 4. Customers need the degraded features, experienced symptoms, confirmed scope,
    work underway, and next update. Follow approved external templates; omit
-   internal hypotheses and speculative vendor attribution. Adjust technical
-   detail to the customer's audience rather than expose internal diagnostics;
-   keep the sourced action wording, estimate conditions and commitments intact.
+   internal hypotheses and speculative vendor attribution. Use plain language
+   rather than internal diagnostics or jargon; keep each action's recorded
+   meaning and phase, estimate conditions and commitments intact. When a
+   template has no field for a material unknown, state it in the closest field.
 5. Use an incident-commander-approved or evidence-supported recovery estimate
    as a buffered range, with its source, conditions, and uncertainty. Do not
    invent the range or its buffer. If no defensible estimate exists, explicitly
