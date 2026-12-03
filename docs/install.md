@@ -138,8 +138,11 @@ permission change. Reconnect after updating the URL and verify the actual tool
 inventory. Other connectors or standalone entries may use a different URL.
 
 Use the generated allowlists in `adapters/read-tools.json` and client restriction
-examples in `adapters/` with an isolated session. Claude's `dontAsk` policy denies
-unapproved tools; its allow list is not a standalone deny boundary in other modes.
+examples in `adapters/` with an isolated session. The Claude example selects
+Manual (`default`) permission mode and preapproves named Rootly reads and local
+read tools. Other operations retain Claude's permission prompts, subject to the
+user's effective settings and permission rules. This allow list does not deny
+every other tool; keep the server read-only connection and narrow Rootly permissions.
 Codex's `enabled_tools` restricts the named MCP server, not unrelated connections
 or shell/browser tools. Consult `docs/safety.md` before production use.
 
