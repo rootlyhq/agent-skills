@@ -1,4 +1,4 @@
-name: Validate skills and release boundary
+name: Validate plugin structure
 
 on: [push, pull_request, workflow_dispatch]
 
@@ -10,153 +10,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  static:
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 15
+  structure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0  # commit-message check reads the pushed range
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: .python-version
-          cache: pip
-          cache-dependency-path: tools/requirements-dev.txt
-      - run: python -m pip install -r tools/requirements-dev.txt
-      - run: python -m ruff check tools
-      - name: Check publication contents and commit messages
+          fetch-depth: 0  # the commit-subject check reads the pushed range
+          persist-credentials: false
+      - name: Check manifests, skills, links and commit subjects
         env:
-          ROOTLY_SKILLS_PRIVATE_MARKERS: ${{ secrets.ROOTLY_SKILLS_PRIVATE_MARKERS }}
           EVENT: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          # Unknown bases require the whole reachable publication history; only
-          # the commit-message convention falls back to the head commit alone.
-          if [ "$EVENT" = pull_request ]; then range="$BASE..$HEAD_SHA"; scan_range="$range"
-          elif [ "$EVENT" = push ] && git merge-base --is-ancestor "$BEFORE" "$HEAD_SHA" 2>/dev/null; then range="$BEFORE..$HEAD_SHA"; scan_range="$range"
-          else range="$HEAD_SHA^!"; scan_range="$HEAD_SHA"; fi
-          python tools/scripts/check_public_tree.py --require-private-markers
-          python tools/scripts/check_public_tree.py --range "$scan_range" --require-private-markers
-          python tools/scripts/check_commit_messages.py "$range"
-      - run: python tools/scripts/check_release_metadata.py
-      - run: python tools/scripts/build_package.py --check
-      - run: python tools/scripts/validate_skills.py
-      - run: python -m unittest discover -s tools/tests/static -v
-      - run: python tools/scripts/export_release.py
-      # No model credentials, live MCP calls or publication from validation.
+          if [ "$EVENT" = pull_request ]; then range="$BASE..$HEAD_SHA"
+          elif [ "$EVENT" = push ] && git merge-base --is-ancestor "$BEFORE" "$HEAD_SHA" 2>/dev/null; then range="$BEFORE..$HEAD_SHA"
+          else range="$HEAD_SHA^!"; fi
+          python3 .github/scripts/check_structure.py --commits "$range"
+      - run: python3 -m unittest discover -s .github/scripts -v
+      # Standard library only: no dependency installation, secrets or network.
 
-  marketplace-preview:
-    name: Marketplace preparation preview
-    needs: static
-    if: >-
-      startsWith(github.ref, 'refs/heads/release-please--') ||
-      (github.event_name == 'pull_request' && startsWith(github.head_ref, 'release-please--')) ||
-      github.event_name == 'workflow_dispatch'
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 10
+  build-system:
+    name: Request build-system checks
+    needs: structure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: .python-version
-      - run: python -m pip install -r tools/requirements-dev.txt
-      - run: python tools/scripts/export_release.py > export.json
-      - name: Prepare drafts from this exact candidate
+      - name: Send the commit to the maintainers' build system
         env:
-          GH_TOKEN: ${{ github.token }}
-          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Both are secrets so the logs mask them. They are absent for forks
+          # and Dependabot; the request is then skipped with a notice.
+          GH_TOKEN: ${{ secrets.PRIVATE_CI_DISPATCH_TOKEN }}
+          TARGET: ${{ secrets.BUILD_SYSTEM_REPOSITORY }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          REF: ${{ github.event.pull_request.head.ref && format('refs/heads/{0}', github.event.pull_request.head.ref) || github.ref }}
+          EVENT: ${{ github.event_name }}
         run: |
-          catalog_commit=$(gh api repos/anthropics/claude-plugins-official/commits/main --jq .sha)
-          gh api "repos/anthropics/claude-plugins-official/contents/.claude-plugin/marketplace.json?ref=$catalog_commit" --jq '.content|@base64d' > catalog.json
-          python tools/scripts/prepare_marketplace_bundle.py --export export.json --tag "v$(cat VERSION)" --candidate "$CANDIDATE" --catalog catalog.json --catalog-commit "$catalog_commit" --output marketplace --preview --summary "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: marketplace-preparation
-          path: |
-            marketplace/rootly-marketplaces-*.zip
-            marketplace/rootly-marketplaces-*.zip.sha256
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
-      # Preparation only: public catalog reads and artifact upload, no provider writes.
-
-  microsoft-preview:
-    name: Microsoft package preview
-    needs: static
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: .python-version
-      - run: python -m pip install -r tools/requirements-dev.txt
-      - run: python tools/scripts/export_release.py > export.json
-      - name: Build preview from the exact candidate
-        env:
-          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          python tools/scripts/build_microsoft_package.py --export export.json --tag "v$(cat VERSION)" --candidate "$CANDIDATE" --output microsoft --preview
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: microsoft-package-preview
-          path: microsoft/
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
-      # Preparation only: no Microsoft credentials, installation or submission.
-
-  antigravity-preview:
-    name: Antigravity package preview
-    needs: static
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version-file: .python-version
-      - run: python -m pip install -r tools/requirements-dev.txt
-      - run: python tools/scripts/export_release.py > export.json
-      - name: Build preview from the exact candidate
-        env:
-          CANDIDATE: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          python tools/scripts/build_antigravity_package.py --export export.json --tag "v$(cat VERSION)" --candidate "$CANDIDATE" --output antigravity --preview
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: antigravity-package-preview
-          path: antigravity/
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
-      # Preparation only: no Google credentials, installation or submission.
-
-  compatibility:
-    name: Python ${{ matrix.python-version }}
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ['3.12', '3.13', '3.14']
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: tools/requirements-dev.txt
-      - run: python -m pip install -r tools/requirements-dev.txt
-      - run: python tools/scripts/build_package.py --check
-      - run: python -m unittest discover -s tools/tests/static -v
+          if [ -z "$GH_TOKEN" ] || [ -z "$TARGET" ]; then
+            echo "::notice::Build-system checks were not requested (no dispatch credentials, for example on a fork). A maintainer runs them before merging."
+            exit 0
+          fi
+          gh api "repos/$TARGET/dispatches" -f event_type=public-validate \
+            -f "client_payload[sha]=$HEAD_SHA" -f "client_payload[base]=$BASE" \
+            -f "client_payload[ref]=$REF" -f "client_payload[event]=$EVENT"
+          echo "Requested build-system checks; results appear as a commit status."

@@ -43,12 +43,6 @@ Start a fresh session and invoke a discovered skill, for example
 are separate checks. If a client does not expose plugin-bundled MCP, configure
 the documented Rootly endpoint through that client's MCP settings and sign in.
 
-To inspect what Codex derives from the package without installing it:
-
-```sh
-python3 tools/scripts/check_codex_discovery.py /absolute/path/to/rootly /tmp/empty-workspace
-```
-
 The public ChatGPT and Codex directory uses one plugin submission. Because this
 plugin includes a hosted MCP server, include both its MCP configuration and
 skills in the initial ZIP. In the [OpenAI plugins dashboard](https://platform.openai.com/plugins),
@@ -61,7 +55,7 @@ must be completed before submission. See the
 [official submission guide](https://developers.openai.com/plugins/deploy/submission).
 The directory requires `logo` and `composerIcon` (square, at
 least 48 by 48) and caps `displayName` and `shortDescription` at 30 characters;
-`tools/scripts/build_package.py` generates values within those limits.
+The generated manifests stay within those limits.
 
 ## Cursor
 
@@ -81,7 +75,7 @@ not use them.
 ## Microsoft 365 Copilot Cowork
 
 Use the separate Microsoft app ZIP, not the generic plugin export. See
-[Microsoft setup and publishing](microsoft-copilot.md) for its package layout,
+[Microsoft setup](microsoft-copilot.md) for its package layout,
 Cowork prerequisites, DCR sign-in and permission setup. Its MCP URL intentionally
 omits the default connection's server read-only filter; configure the authorized
 read scopes and verify the connected workspace before using live data.
@@ -100,16 +94,11 @@ devin plugins install --local /absolute/path/to/agent-skills
 Once the repository is pushed to GitHub, `devin plugins install
 rootlyhq/agent-skills` installs it to the signed-in scope. In the web app,
 Customize → Plugins → Add plugin also accepts a repository or an uploaded
-`.zip` of a `dist/` export; the export excludes contributor files. After
+release ZIP (`rootly-v<VERSION>.zip` from GitHub Releases). After
 indexing, open the plugin's entry under Customize → MCPs and Connect the
 `rootly` server — installing the plugin does not authorize the Rootly
 connection. Skills then appear as `/rootly:incident-response` and the other
 `<plugin>:<skill>` commands.
-
-The Devin-format manifest makes the repository's `AGENTS.md` an always-on rule
-in sessions where the plugin is installed. That file holds contributor
-instructions; it is harmless but irrelevant to end users. The `dist/` export
-excludes it, so `.zip` installs are unaffected.
 
 ## Antigravity
 
@@ -134,9 +123,6 @@ starts the client's MCP OAuth sign-in; never paste a token into chat. There is
 no generated client-side read-tool allowlist for Antigravity, so read-only
 rests on `readonly=true` in the server URL and the account's Rootly
 permissions; see [safety](safety.md).
-
-Like Devin, a repository install includes contributor files such as
-`AGENTS.md`. They are harmless but irrelevant to end users.
 
 ## Read-only restrictions
 

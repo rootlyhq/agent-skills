@@ -1,21 +1,6 @@
 version: 2
 
 updates:
-  - package-ecosystem: pip
-    directory: /tools
-    schedule:
-      interval: weekly
-    cooldown:
-      default-days: 3
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: build
-      include: scope
-    groups:
-      python-minor-and-patch:
-        update-types: [minor, patch]
-        patterns: ["*"]
-
   - package-ecosystem: github-actions
     directory: /
     schedule:

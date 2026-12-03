@@ -1,8 +1,8 @@
 # Responder judgment
 
-Generated from `tools/templates/responder-judgment.md`. Read when recommending extra help,
-coverage changes, or interpreting an individual's workload, not for a simple
-"who is on call?" lookup.
+Generated file — maintained by Rootly; do not edit by hand.
+Read when recommending extra help, coverage changes, or interpreting an individual's
+workload, not for a simple "who is on call?" lookup.
 
 First explain why extra help is needed: missing expertise, service ownership or
 decision authority, stalled mitigation, expanding impact, or a stated need for
