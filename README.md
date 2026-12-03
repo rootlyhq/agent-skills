@@ -109,11 +109,8 @@ configuration. See [Microsoft setup](docs/microsoft-copilot.md).
 
 ### Skills only, any agent
 
-```sh
-npx skills add rootlyhq/agent-skills
-```
-
-This installs the skills as plain `SKILL.md` files without the bundled MCP
+Install `rootlyhq/agent-skills` with the [skills CLI](https://www.skills.sh/docs),
+following its own install instructions. This installs the skills as plain `SKILL.md` files without the bundled MCP
 server or aliases; connect Rootly MCP through your client yourself.
 
 Then invoke a skill, for example `/rootly:incident-response` in Claude Code
