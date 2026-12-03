@@ -1,7 +1,8 @@
 # Evidence assessment
 
-Generated from `tools/templates/evidence.md`. Read when assessing operational claims,
-trends, or disputed evidence, not for a simple record or schedule lookup.
+Generated file — maintained by Rootly; do not edit by hand.
+Read when assessing operational claims, trends, or disputed evidence, not for a simple
+record or schedule lookup.
 
 A copied dashboard screenshot and its underlying query count as one source.
 A Slack statement, vendor status page, similarity score, or generated summary

@@ -108,20 +108,27 @@ Antigravity Marketplace listing is pending.
 
 The Microsoft app is **Rootly for Copilot**, separate from the Rootly Teams app.
 Public marketplace availability is pending. Approved releases provide
-`rootly-microsoft-v<VERSION>.zip`; validation runs provide a
-`microsoft-package-preview` artifact for testing, not publication.
+`rootly-microsoft-v<VERSION>.zip`.
 
 The Microsoft ZIP reuses the canonical skills and version. It uses OAuth Dynamic
 Client Registration in Cowork; Copilot Chat is not supported by this authentication
-configuration. See [Microsoft setup and publishing](docs/microsoft-copilot.md).
+configuration. See [Microsoft setup](docs/microsoft-copilot.md).
+
+### Databricks
+
+Install the [Rootly MCP Server from Databricks Marketplace](https://marketplace.cloud.databricks.com/details/d36a76f8-d365-4537-8432-88463ac76ac5/Rootly_Rootly-MCP-Server),
+then follow the [Databricks guides](docs/databricks/README.md) to connect agents.
+The listing is free to install and requires a Rootly account with the relevant
+product access; Rootly subscription and Databricks usage charges may apply.
+Canonical skills are installed separately;
+the MCP listing does not install this plugin ZIP.
+Databricks also supports [governed skill publication](docs/databricks/skills.md)
+to Unity Catalog using the same canonical folders.
 
 ### Skills only, any agent
 
-```sh
-npx skills add rootlyhq/agent-skills
-```
-
-This installs the skills as plain `SKILL.md` files without the bundled MCP
+Install `rootlyhq/agent-skills` with the skills CLI, following its own
+[install instructions](https://www.skills.sh/docs/cli). This installs the skills as plain `SKILL.md` files without the bundled MCP
 server or aliases; connect Rootly MCP through your client yourself.
 
 Then invoke a skill, for example `/rootly:incident-response` in Claude Code
@@ -140,6 +147,7 @@ instructions are not access controls: apply the client restrictions in
 
 Rootly's [Privacy Policy](https://rootly.com/legal/privacy) describes how Rootly
 handles personal data when you use its services.
+For help with the plugin or your Rootly connection, [contact Rootly support](https://docs.rootly.com/contacting-support).
 
 ## Status
 
@@ -147,6 +155,15 @@ handles personal data when you use its services.
 for published versions. Marketplace updates are pending.
 The earlier plugins' write actions are not included; see
 [migration](docs/migration.md).
+
+## Contributing
+
+The manifests, adapters, generated skill references and release metadata in
+this repository are produced by Rootly maintainers' build tooling, which also
+runs the full checks before a release. Issues and pull requests are welcome,
+including edits to skills and docs. Maintainers regenerate the derived files
+and run those checks before merging, so a pull request does not need to update
+generated files.
 
 ## License
 

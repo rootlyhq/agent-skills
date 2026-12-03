@@ -1,6 +1,6 @@
 # Shared operating rules
 
-Generated from `tools/templates/common.md`; edit the template, then regenerate.
+Generated file — maintained by Rootly; do not edit by hand.
 
 Support the team's practiced response, keeping decisions and procedures usable
 by humans when the agent is unavailable; do not make the response program depend

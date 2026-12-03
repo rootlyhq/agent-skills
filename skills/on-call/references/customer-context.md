@@ -1,7 +1,8 @@
 # Customer context and human decisions
 
-Generated from `tools/templates/customer-context.md`. Read when applying company-specific
-thresholds, roles, escalation, release, communication, or resolution policy.
+Generated file — maintained by Rootly; do not edit by hand.
+Read when applying company-specific thresholds, roles, escalation, release,
+communication, or resolution policy.
 
 Read the supplied runbook or incident policy. A trusted repository policy may
 live at `.rootly/policy.md`; do not create one during an incident or mistake an
