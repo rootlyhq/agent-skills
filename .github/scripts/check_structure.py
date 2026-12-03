@@ -91,15 +91,11 @@ def manifest_paths(value, path_valued=False):
 def microsoft_references(manifest):
     """Yield (field, repository path) for every file the Microsoft manifest references.
 
-    The package places manifest.json, toolDescription.json and the icons at its
-    root and keeps skills/ as is; in this repository those files live in
-    adapters/microsoft/ and assets/microsoft/.
+    The package places manifest.json and toolDescription.json at its root and
+    keeps skills/ as is; in this repository those files live in
+    adapters/microsoft/. The icons are added by the maintainers' build, so this
+    repository ships no image the manifest refers to.
     """
-    icons = manifest.get("icons")
-    icons = icons if isinstance(icons, dict) else {}
-    for kind in ("color", "outline"):
-        name = icons.get(kind)
-        yield f"icons.{kind}", f"assets/microsoft/{name}" if isinstance(name, str) and name else None
     skills = manifest.get("agentSkills")
     if not isinstance(skills, list) or not skills:
         yield "agentSkills", None

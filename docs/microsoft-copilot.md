@@ -50,8 +50,8 @@ remain recommendation and drafting workflows.
 
 The adapter uses Cowork's automatic OAuth dynamic client registration. Copilot
 Chat additionally requires an explicit, registered authorization configuration,
-configured in the unified production package. Reviewed PNG icons live in
-`assets/microsoft/`.
+configured in the unified production package. The maintainers' build adds the reviewed
+PNG icons; they are not stored in this repository.
 
 ## Download
 
