@@ -16,5 +16,6 @@
     "sre"
   ],
   "skills": "./skills/",
-  "commands": "./adapters/claude/commands/"
+  "commands": "./adapters/claude/commands/",
+  "privacyPolicyUrl": "https://rootly.com/legal/privacy"
 }

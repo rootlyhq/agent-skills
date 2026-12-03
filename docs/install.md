@@ -67,8 +67,8 @@ mirror the Claude aliases with plugin-root-relative paths.
 
 For a local checkout, point Cursor at this repository. For the public listing,
 the repository must be public on GitHub and is submitted at
-cursor.com/marketplace/publish; the logo is `assets/logo.svg` (relative path, as
-the submission checklist prefers). Cursor does not expand the Agent Plugins
+cursor.com/marketplace/publish; the logo is the SVG in the assets folder, given as a
+relative path, as the submission checklist prefers. Cursor does not expand the Agent Plugins
 `${PLUGIN_ROOT}`/`${PLUGIN_DATA}` variables inside `mcp.json`; this package does
 not use them.
 
