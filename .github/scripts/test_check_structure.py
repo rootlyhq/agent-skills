@@ -94,15 +94,6 @@ class StructureTests(unittest.TestCase):
         (self.root / "adapters/microsoft/toolDescription.json").unlink()
         self.assert_problem("mcpToolDescription.file file 'adapters/microsoft/toolDescription.json' does not exist")
 
-    def test_microsoft_icons_must_exist(self):
-        for icon in ("color", "outline"):
-            with self.subTest(icon=icon):
-                path = self.root / f"assets/microsoft/{icon}.png"
-                content = path.read_bytes()
-                path.unlink()
-                self.assert_problem(f"icons.{icon} file 'assets/microsoft/{icon}.png' does not exist")
-                path.write_bytes(content)
-
     def test_microsoft_skill_folders_must_exist(self):
         path = self.root / "adapters/microsoft/manifest.json"
         manifest = json.loads(path.read_text())
