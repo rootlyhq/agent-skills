@@ -1,8 +1,8 @@
 # Audience-specific drafts
 
 Start with the internal fact list: claim, recorded action phase where applicable,
-source, and unknowns. Then write the recipient draft, reusing the audience-approved
-action wording, estimate conditions and update commitment from that list. Keep this
+source, and unknowns. Then write the recipient draft, keeping each action's recorded
+meaning and phase, the estimate conditions and update commitment from that list. Keep this
 verification list separate from the text intended for recipients.
 Show draft status, audience, proposed destination, observation time, and required
 review. Every draft includes known impact, unknowns, work underway, recovery
@@ -31,8 +31,10 @@ company's direct briefing channel. Do not post or add executives to the bridge.
 
 ## Customers
 
-Use approved templates where required. Describe degraded features and confirmed
-scope in plain language. Keep cause hypotheses internal. If no defensible
+Use approved templates where required. Describe degraded features, confirmed
+scope and work underway in plain language, without internal component or team
+names. Keep cause hypotheses internal, but say that the cause is not yet known
+when the evidence records it as unresolved. If no defensible
 recovery range exists, say it is not yet known; do not fill a template with a
 made-up estimate. Keep verification notes, internal IDs, and speculation outside
 the recipient text. Obtain human review before any external publication workflow.

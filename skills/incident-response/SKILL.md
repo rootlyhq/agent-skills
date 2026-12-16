@@ -1,6 +1,6 @@
 ---
 name: incident-response
-description: Investigate outages and active incidents with Rootly context. Use when asked to investigate a failure, assess impact, compare simultaneous incidents, choose mitigation or responders, or decide whether to wait for a vendor, including when the user supplies the evidence. Use alert-triage for unassigned alerts and incident-communications for audience-specific updates.
+description: Investigate outages and active incidents with Rootly context. Use when asked to investigate a failure, assess impact, compare simultaneous incidents, brief the commander on status and next investigation steps, choose mitigation or responders, or decide whether to wait for a vendor, including when the user supplies the evidence. Use alert-triage for unassigned alerts and incident-communications for audience-specific updates.
 license: Apache-2.0
 metadata:
   author: Rootly
