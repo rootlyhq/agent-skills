@@ -1,18 +1,23 @@
 # Microsoft 365 Copilot Cowork
 
-This repository owns the canonical skills and a thin Microsoft adapter.
-The production Microsoft 365 package is maintained in
-[rootlyhq/rootly-teams](https://github.com/rootlyhq/rootly-teams), where the
-Cowork skills and MCP connector extend the existing Rootly AI Teams app.
-Preserve that app's published identity and use its update flow.
+This repository provides the canonical skills and a thin Microsoft adapter.
+The Cowork skills and MCP connector are capabilities of the unified Rootly AI
+Teams app. Use the existing app's installation and update flow.
 
 The standalone adapter and ZIP described below are packaging references and
-private test inputs. They do not replace the unified production package or
+test inputs. They do not replace the unified production package or
 establish support in every Microsoft host.
 
-## Package format
+## Production installation and updates
 
-The Microsoft upload is a Microsoft 365 app ZIP, not the generic plugin ZIP.
+Install or update the existing **Rootly AI** app. Available capabilities depend
+on the published app version. The production Microsoft package includes a
+reviewed canonical skill commit from this repository; the Microsoft app version
+and canonical skills version are independent.
+
+## Reference adapter package format
+
+The reference adapter is a Microsoft 365 app ZIP, not the generic plugin ZIP.
 Its root contains:
 
 ```text
@@ -53,7 +58,7 @@ Chat additionally requires an explicit, registered authorization configuration,
 configured in the unified production package. The maintainers' build adds the reviewed
 PNG icons; they are not stored in this repository.
 
-## Download
+## Reference adapter download
 
 Approved releases attach `rootly-microsoft-v<VERSION>.zip`, its `.sha256` and a
 corresponding `-inventory.json` to the
@@ -63,13 +68,20 @@ marketplace-preparation bundle are different files.
 
 ## Authentication and permissions
 
-The Microsoft package uses this connection:
+The reference adapter and unified production package use this connection:
 
 ```text
 https://mcp.rootly.com/mcp?toolsets=core,incidents,alerts,oncall,workflows,workflow_tasks,catalog,status_pages,config,users,investigations,audit
 ```
 
-It intentionally omits the connector's `authorization` object to use automatic
+The unified production package adds an explicit registered DCR authorization
+configuration for Copilot Chat. Production uses `AnyApp` and `AnyTenant`, following
+[Microsoft's MCP authentication guidance](https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth#use-the-teams-developer-portal).
+Teams SSO and MCP OAuth remain separate sign-in flows. Registration settings and
+host validation are maintained with the production package.
+
+The reference adapter intentionally omits the connector's `authorization` object
+to use automatic
 [OAuth Dynamic Client Registration](https://learn.microsoft.com/en-us/copilot/cowork/cowork-plugin-development#dynamic-client-registration).
 Do not retain an importer's placeholder `OAuthPluginVault` registration or add
 manually managed client credentials for this flow. Installation and OAuth consent

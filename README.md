@@ -97,13 +97,15 @@ devin plugins install rootlyhq/agent-skills
 
 ### Microsoft 365 Copilot Cowork
 
-The Microsoft app is **Rootly for Copilot**, separate from the Rootly Teams app.
-Public marketplace availability is pending. Approved releases provide
-`rootly-microsoft-v<VERSION>.zip`.
+The unified Microsoft app is **Rootly AI**: the seven skills and MCP connector
+extend the existing Teams app. Use that app's installation and update flow.
+The Microsoft app version is independent of the canonical skills version.
 
-The Microsoft ZIP reuses the canonical skills and version. It uses OAuth Dynamic
-Client Registration in Cowork; Copilot Chat is not supported by this authentication
-configuration. See [Microsoft setup](docs/microsoft-copilot.md).
+This repository's `rootly-microsoft-v<VERSION>.zip` is a reference adapter and
+test input, not the production Store package. It uses automatic OAuth
+Dynamic Client Registration in Cowork; the unified app adds the explicit
+registered configuration required for Copilot Chat. See
+[Microsoft setup](docs/microsoft-copilot.md).
 
 ### Databricks
 
