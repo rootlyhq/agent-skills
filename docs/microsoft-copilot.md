@@ -1,23 +1,19 @@
 # Microsoft 365 Copilot Cowork
 
-This repository owns the canonical skills and a thin Microsoft adapter.
-The production Microsoft 365 package is maintained in
-[rootlyhq/rootly-teams](https://github.com/rootlyhq/rootly-teams), where the
-Cowork skills and MCP connector extend the existing Rootly AI Teams app.
-Preserve that app's published identity and use its update flow.
+This repository provides the canonical skills and a thin Microsoft adapter.
+The Cowork skills and MCP connector are capabilities of the unified Rootly AI
+Teams app. Use the existing app's installation and update flow.
 
 The standalone adapter and ZIP described below are packaging references and
-private test inputs. They do not replace the unified production package or
+test inputs. They do not replace the unified production package or
 establish support in every Microsoft host.
 
 ## Production installation and updates
 
-Install or update the existing **Rootly AI** app; do not create a separate
-Rootly for Copilot app. Available capabilities depend on the published app version.
-The production ZIP and Microsoft app version are owned by
-[rootlyhq/rootly-teams](https://github.com/rootlyhq/rootly-teams/blob/master/docs/microsoft-package.md).
-That package pins a reviewed canonical skill commit from this repository; the
-Microsoft app version and canonical skills version are independent.
+Install or update the existing **Rootly AI** app. Available capabilities depend
+on the published app version. The production Microsoft package includes a
+reviewed canonical skill commit from this repository; the Microsoft app version
+and canonical skills version are independent.
 
 ## Reference adapter package format
 

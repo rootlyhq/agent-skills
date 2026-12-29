@@ -99,11 +99,10 @@ devin plugins install rootlyhq/agent-skills
 
 The unified Microsoft app is **Rootly AI**: the seven skills and MCP connector
 extend the existing Teams app. Use that app's installation and update flow.
-[rootlyhq/rootly-teams](https://github.com/rootlyhq/rootly-teams) owns the production
-Microsoft package and app version, independently of the canonical skills version.
+The Microsoft app version is independent of the canonical skills version.
 
 This repository's `rootly-microsoft-v<VERSION>.zip` is a reference adapter and
-private test input, not the production Store package. It uses automatic OAuth
+test input, not the production Store package. It uses automatic OAuth
 Dynamic Client Registration in Cowork; the unified app adds the explicit
 registered configuration required for Copilot Chat. See
 [Microsoft setup](docs/microsoft-copilot.md).
